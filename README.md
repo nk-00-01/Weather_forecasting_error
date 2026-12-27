@@ -82,3 +82,12 @@ Python, pandas, scikit-learn, requests, Google Colab, [Open-Meteo](https://open-
 | Corrected MAE (°C) | 0.66 | 0.65 | 0.74 | 0.72 | 0.76 | 0.82 | 0.88 |
 
 A separate random forest was trained for each lead time.
+
+## 🌧️ Rain prediction (1 day ahead, rain = 2.5 mm or more)
+
+| Oct to Dec 2025 | Precision | Recall | F1 |
+|---|---|---|---|
+| Raw forecast | 0.88 | 0.71 | 0.79 |
+| Logistic regression (threshold 0.8) | 0.75 | 0.71 | 0.73 |
+
+The model beat the raw forecast on the July to September validation period (F1 0.83), but not on the test months. For rain, I would currently use the raw forecast.
