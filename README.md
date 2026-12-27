@@ -66,7 +66,6 @@ Python, pandas, scikit-learn, requests, Google Colab, [Open-Meteo](https://open-
 ## ⚠️ Limitations
 
 - One location and temperature only.
-- Short-range forecasts only, not 7-day forecasts.
 - "Actual" means ERA5 reanalysis, not a weather station reading.
 - The test months had also been viewed during earlier experiments, before the validation period was added.
 
@@ -75,3 +74,11 @@ Python, pandas, scikit-learn, requests, Google Colab, [Open-Meteo](https://open-
 - Measure accuracy for forecasts 1 to 7 days ahead.
 - Add rainfall and more locations.
 - Build a FastAPI + React dashboard.
+## 📅 Accuracy by lead time (Oct to Dec 2025)
+
+| Days ahead | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Raw MAE (°C) | 1.38 | 1.41 | 1.50 | 1.51 | 1.59 | 1.52 | 1.52 |
+| Corrected MAE (°C) | 0.66 | 0.65 | 0.74 | 0.72 | 0.76 | 0.82 | 0.88 |
+
+A separate random forest was trained for each lead time.
