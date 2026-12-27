@@ -21,10 +21,10 @@ flowchart TD
     B[ERA5 actual data] --> C
     C --> D[error = actual - forecast]
     D --> E{Split by date}
-    E -->|Jan 2024 to Sep 2025| F[Train models]
-    E -->|Oct to Dec 2025| G[Test models]
-    F --> G
-    G --> H[Compare MAE]
+    E -->|Jan 2024 to Jun 2025| F[Train]
+    F --> V[Choose settings on Jul to Sep 2025]
+    V --> R[Retrain on all data before Oct 2025]
+    R --> G[Test on Oct to Dec 2025]
 ```
 
 ## 🎯 How a correction is made
@@ -45,6 +45,16 @@ flowchart LR
 | Month and hour average | 0.57 | 56% |
 | Random forest | **0.55** | **58%** |
 
+### Validation (July to September 2025)
+
+| Method | MAE (°C) |
+|---|---|
+| Raw forecast | 1.19 |
+| Month and hour average | 0.92 |
+| Random forest (min_samples_leaf = 50) | **0.56** |
+
+Settings were chosen on this period. The final model was retrained on data before October 2025 and scored **0.55 °C** on the test months, against 1.31 °C for the raw forecast.
+
 **Why did a simple average beat linear regression?** Linear regression treats the hour as a number and can only apply a straight-line correction across the day. The average learns a separate correction for each month and hour.
 
 ## 🛠️ Tools
@@ -58,10 +68,10 @@ Python, pandas, scikit-learn, requests, Google Colab, [Open-Meteo](https://open-
 - One location and temperature only.
 - Short-range forecasts only, not 7-day forecasts.
 - "Actual" means ERA5 reanalysis, not a weather station reading.
-- Methods were compared on the test months, so the best score may be slightly optimistic.
+- The test months had also been viewed during earlier experiments, before the validation period was added.
 
 ## 🚀 Next steps
 
-- Add a separate validation period.
+- Measure accuracy for forecasts 1 to 7 days ahead.
 - Add rainfall and more locations.
 - Build a FastAPI + React dashboard.
